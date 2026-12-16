@@ -1,4 +1,4 @@
-// Função para troca de telas
+// Função para alternar entre as telas
 function changeScreen() {
   const screen1 = document.querySelector(".screen1")
   const screen2 = document.querySelector(".screen2")
@@ -8,6 +8,8 @@ function changeScreen() {
 }
 
 // Função para gerar uma mensagem aleatória
+let lastMessageIndex = -1
+
 function newMessage() {
   const messages = [
     "Se alguém está tão cansado que não possa te dar um sorriso, deixa-lhe o teu.",
@@ -20,7 +22,7 @@ function newMessage() {
     "A vida perfeita não existe!",
     "Enquanto respirar, vamos errar",
     "Valide a sua dor, seja ela qual for.",
-    "As vezes você só entendeu errado.",
+    "Às vezes você só entendeu errado.",
     "Mudança vem com persistência!",
     "Faça das suas dores oportunidades.",
     "Um pensamento pode ser outro.",
@@ -39,20 +41,30 @@ function newMessage() {
     "Toda reatividade empodera o problema.",
     "A vida não existe para você, ela existe a partir de você.",
     "Feito é melhor que perfeito.",
-    "Porque você quarda uma crítica que recebeu quatro anos atrás e ignora um elogio que recebeu ontem?",
+    "Por que você guarda uma crítica que recebeu quatro anos atrás e ignora um elogio que recebeu ontem?",
     "Controle o seu ego ou ele te controla.",
   ]
 
   const message = document.querySelector(".message")
 
-  const randomIndex = Math.floor(Math.random() * messages.length)
-  const randomMessage = messages[randomIndex]
+  let randomIndex = Math.floor(Math.random() * messages.length)
+  while (randomIndex === lastMessageIndex) {
+    randomIndex = Math.floor(Math.random() * messages.length)
+  }
+  lastMessageIndex = randomIndex
 
+  const randomMessage = messages[randomIndex]
   message.textContent = randomMessage
 }
 
 // Função Callback
 const cookieButton = document.getElementById("cookie")
-cookieButton.addEventListener("click", function () {
+cookieButton.addEventListener("click", function() {
+  changeScreen()
   newMessage()
+})
+
+const newCookieButton = document.getElementById("newCookie")
+newCookieButton.addEventListener("click", function() {
+  changeScreen()
 })
