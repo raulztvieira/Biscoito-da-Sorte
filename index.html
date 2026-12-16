@@ -25,7 +25,7 @@
       <h1>Qual é a sua sorte de hoje?</h1>
       <p>Abra o biscoito e descubra!</p>
 
-      <button onclick="changeScreen()" id="cookie">
+      <button id="cookie">
         <img src="./assets/fortune-cookie.svg" alt="Imagem de um biscoito da sorte">
       </button>
 
@@ -34,11 +34,11 @@
     <div class="screen2 hide">
 
       <h2>Aqui está a sua sorte de hoje:</h2>
-      <p class="message"></p>
+      <p class="message" aria-live="polite"></p>
 
       <img src="./assets/opened-cookie.svg" alt="Imagem de um biscoito da sorte aberto">
 
-      <button onclick="changeScreen()">Abrir outro biscoito</button>
+      <button id="newCookie">Abrir outro biscoito</button>
 
     </div>
 
